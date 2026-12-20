@@ -1,0 +1,210 @@
+# Changelog
+
+All notable changes to Updatior are listed here. Versions follow
+[Semantic Versioning](https://semver.org).
+
+## [1.6.0] - 2026-12-20
+
+### Added
+- **Downloads continue in the background**, with a progress notification. Updatior asks for
+  notification access when it opens (Android 13 and later) and, at the first download, to run
+  without battery restrictions so Android doesn't pause it.
+- **Notifications for new updates**: one when a check finds updates for your apps (once per new
+  list), and one when a new version of Updatior itself is out.
+- **Tap the open tab again** in the bottom bar to jump back to the top of that page.
+
+### Changed
+- **The Update button updates right away.** On Home and Updates it starts the download from the
+  store shown on the card instead of opening the app's page.
+- **Short, clear errors**: *No internet connection*, *Connection timed out*, *Access denied by
+  the server*, *Not found*… instead of raw network messages. Errors saved by older versions
+  read the same way. Install failures from root and Shizuku are explained in a few words.
+- **Sturdier checks**: requests are retried when the connection drops or a server is briefly
+  down, and a check that fails for network reasons keeps the app's last known version, with
+  one message at the end instead of an error on every app.
+- **Updatior's own updates** now come from the public
+  [updatior-releases](https://github.com/vrayen76/updatior-releases) repository, and Updatior
+  refuses to track itself as an app (it updates on its own from *Settings → About*).
+- Every card has the same corner roundness, alone or in a group, so the roundness setting looks
+  the same on every page.
+- The About page no longer links to the source code.
+
+### Fixed
+- **Shizuku (and its forks)**: Updatior now shows Shizuku's permission prompt instead of saying
+  "Shizuku is installed but not running", and appears in Shizuku's *Authorized applications*
+  list. Shizuku refuses most calls before an app is allowed, and Updatior read that refusal as
+  "not running".
+- **Codeberg downloads** failed with HTTP 403: Codeberg refuses browser-looking clients, so
+  downloads from code forges (Codeberg, Gitea, GitHub, GitLab, F-Droid) now identify as
+  Updatior.
+- **Text no longer spills out of its card**: long versions (such as
+  `2026.48.0-1037621101-release`), package names and app names wrap inside their card, and the
+  Update button stays in place. Long installed and latest versions on an app's page stack one
+  under the other.
+- Tapping a card's *Update* button opened the app's page on some screens instead of updating.
+
+## [1.5.0] - 2026-12-20
+
+### Added
+- **Long-press an app** on Home or Updates: the app lifts above a frosted backdrop with
+  *Ignore this version*, *Hide app* and *Remove from Updatior* (*Uninstall* for apps found on
+  your phone).
+- **Hidden apps.** Hidden apps are never checked and never shown. *Settings → Hidden apps*
+  lists them, tracked apps and apps found on your phone alike, each with its own *Unhide*
+  button. An app's page has *Hide this app* too. This replaces "skip".
+- **Choose your installer.** *Another installer* now lists the installer apps that are actually
+  on your phone (SAI, App Manager, file managers…) and opens each update in the one you pick.
+- **In-app downloads for Google Play and Uptodown apps.** Updatior downloads the same version
+  from APKPure's or Aptoide's copy and installs it itself; the usual checks (right app, not
+  older, same signing key) still apply. Galaxy Store apps download straight from Samsung.
+- Updates can be cancelled: the update button turns into *Cancel* while it runs.
+- An app's page has a collapsing title, like the main pages: the big name shrinks into the top
+  bar as you scroll and grows back when you scroll up.
+
+### Changed
+- Updates run one after another from a queue, so *Update all* never starts dozens of
+  downloads at once.
+- Downloads survive dropped connections: they resume where they stopped instead of starting
+  over, and large files no longer hit a time limit.
+- Choosing **Root** or **Shizuku** now checks that it works first, showing su's or Shizuku's
+  prompt, and only switches once it does. The status line says exactly what's missing and offers
+  the right button (*Open Shizuku*, *Get Shizuku*, *Ask again*, *Try again*).
+- The Home logo is drawn straight on the page, without its tile.
+- The launch animation starts as the app icon you picked, then turns into the Home logo.
+- Storage and memory on Home drop their icons, then stack, when large text wouldn't fit.
+
+### Fixed
+- **Update all froze the app** ("Updatior isn't responding") and nothing could be tapped.
+- APKPure and other large downloads failed at 20 to 40 % with a network timeout.
+- Aptoide links could offer a years-old copy of an app; the newest trusted copy is used now.
+- GitLab releases whose files were uploaded to the description couldn't be downloaded.
+- Galaxy Store apps couldn't be downloaded.
+- Choosing Shizuku never asked for Shizuku's permission when its connection arrived late, and a
+  permission denied in Shizuku left the app waiting silently.
+- *Another installer* accepted any choice without checking that an installer app exists.
+- Tapping *Skipped apps* in Settings silently un-skipped every app.
+- Turning off *Find updates automatically* left the found updates on the Updates page until the
+  next manual check, and they came back after a restart.
+- Settings labels such as the app icon names were cut off with large text.
+
+## [1.3.0] - 2026-12-20
+
+### Added
+- **Updates for installed apps.** Updatior checks the apps on your phone, including ones you
+  don't track, and lists their updates under *Updates → Found on your phone*. Tap one to pick
+  its store and start tracking it, or to skip it. *Settings → Installed apps* turns this on or
+  off and chooses what's checked: APKPure, F-Droid and IzzyOnDroid, system apps, and root
+  modules with an `updateJson`. Skipped apps can be brought back from there too.
+- **Choose a store.** Tapping an installed app asks every store at once (Play, APKPure,
+  F-Droid, IzzyOnDroid, Aptoide and Galaxy Store) and shows each store's version and how
+  updates work there. Stores whose signing key differs from your app's are flagged and can't
+  be picked, so you're never pushed to uninstall and reinstall. The best match is marked once
+  every store has answered. *Change store* on an app's page opens the same list.
+- XAPK and split APK bundles install through the Android installer, root and Shizuku.
+- Before installing, Updatior checks that the file is the right app, isn't older than the
+  installed one, and is signed with the same key.
+
+### Changed
+- An app's link and package name can no longer be mixed: a store link always brings its own
+  package name, and the package field is shown read-only for it.
+- Pasting a bare package name opens the store list instead of trying stores one by one.
+- When two builds share a version name, the build numbers are shown, for example
+  `4.8.5 (72) → 4.8.5 (77)`.
+- Removing an app takes a second tap.
+- Text no longer ends in "…": names, package names, versions and statuses wrap, big titles and
+  button labels shrink to fit, and rows rearrange on small screens with large text.
+
+### Fixed
+- Package names ending in `.app`, `.de`, `.io` and the like, such as Deezer's
+  `deezer.android.app`, were taken for web addresses and refused as unsupported links.
+- When no store had an app, the error came from whichever store was asked last, so the app
+  seemed to pick a store at random (often Galaxy Store).
+- An old store listing with a higher build number (Aptoide's VLC from 2016) could be offered
+  as an update. Version names now win when they clearly disagree with build numbers.
+- Settings and the other main pages stopped scrolling as soon as their title had shrunk, so
+  the lower settings couldn't be reached.
+
+## [1.1.2] - 2026-12-20
+
+### Added
+- Install methods in *Settings → Installing*: the Android installer, **root** (silent install
+  with `su`), **Shizuku** (silent install without root) and **another installer** of your
+  choice, such as SAI or App Manager. A status line shows whether root or Shizuku is ready,
+  and updates fall back to the Android installer when they aren't.
+- *Settings → About → Check for app updates*: shows whether a newer Updatior is out, lists the
+  notes of every release, and installs the update with your install method. Settings mentions
+  it when a newer version is found at launch.
+- Tapping the Home logo makes it bounce.
+- New font choice, Google Sans Rounded on its own; the default is now called Expressive.
+
+### Changed
+- The chosen font now applies to the whole app, large titles and counters included.
+- Large titles shrink smoothly with the scroll on every page, instead of snapping small at the
+  first movement, and ease into place after a fast fling.
+- Home can always scroll far enough for the logo to fade out completely, even with no apps.
+
+### Fixed
+- An error in a background task could leave the app unable to continue and close it; the app
+  now recovers.
+- The APK build checks that every native library is aligned for phones with 16 KB memory pages.
+
+## [1.1.1] - 2026-12-20
+
+### Fixed
+- The app closed instantly when opened from the home screen in 1.1.0. Android's native loader
+  read the library name from the new app-icon launcher entries, which didn't carry it. The
+  APK packaging now checks that every launcher entry names the library.
+
+### Changed
+- Build workflow uses the Node 24 versions of its GitHub Actions, so builds have no warnings.
+
+## [1.1.0] - 2026-12-20
+
+### Added
+- New sources: **APKPure**, **Uptodown** and **Samsung Galaxy Store**. Play Store entries now
+  get their version from APKPure when the store page doesn't show one, and bare package names
+  also try APKPure and Galaxy Store.
+- Search by name: type an app name on the *Add app* page to search the stores and pick a result.
+- Automatic linking: a GitHub or GitLab repository is matched to the installed app (using the
+  `applicationId` in its Gradle build and the app's name), so the installed version is
+  detected without choosing the app by hand. Existing unlinked entries are linked on refresh.
+- Switchable app icons: Blossom, Midnight, Ocean, Forest, Sunset, Lavender, Paper and Mono
+  (*Settings → App icon*).
+- Launch animation: the logo flies from the centre of the screen into the Home logo.
+- Shared-axis transitions between Home, Updates, Installed and Settings.
+- Navigation bar: the selection pill slides between tabs, and you can long-press and drag it
+  to another tab, with a haptic tick on each snap.
+- Large page titles shrink into a pinned bar as you scroll, and grow back when you scroll up.
+- Press feedback on cards, buttons, swatches and font tiles; Home lists cascade in.
+
+### Changed
+- Home shows just the phone's marketing name (for example "Infinix HOT 50i") and two pills,
+  Storage and Memory.
+- The floating add button is gone: add apps from Home.
+- The *Add app* page shows every supported store, and which installed app an entry is linked to.
+
+### Fixed
+- Colour swatches, font tiles and buttons no longer spill out of their cards on narrow screens,
+  and long titles shrink instead of breaking mid-word.
+- "Pure black" now visibly changes the background: the regular dark theme is a softer dark grey.
+
+## [1.0.0] - 2026-12-20
+
+First public release.
+
+### Added
+- Track apps and modules from GitHub, GitLab, Codeberg/Gitea/Forgejo, F-Droid,
+  IzzyOnDroid, Google Play, Aptoide and Magisk/KernelSU/APatch `update.json`
+  channels, or by package name.
+- One-tap updates: picks the APK for your device's CPU and opens the system
+  installer. Modules install with root or are saved to Downloads.
+- Pick apps to track from the ones installed on your phone.
+- Import and export (Updatior JSON, Obtainium-style JSON, plain lists of links).
+- Colour presets and custom colours, 7 fonts, text size, roundness, light/dark/system
+  theme and pure black.
+- *Settings → About → Get Updatior updates* tracks Updatior itself.
+
+### Fixed
+- The app closed instantly on launch in early test builds: the native library
+  needed a C++ runtime symbol that the older NDK didn't provide. Builds now use
+  NDK 30, and CI checks that the library loads on Android 8.0+.
