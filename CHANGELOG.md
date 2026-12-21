@@ -3,6 +3,39 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [1.7.5] - 2026-12-21
+
+### Added
+- **APKMirror is a store like the others**: its newer builds show as their own rows on
+  *Updates*, next to the app's APKPure, Aptoide and Play rows. Updatior finds each app on
+  APKMirror once and remembers it, then reads the app's public feed. APKMirror's files are
+  behind pages made for a browser, so the row's button says *Open* and opens the release page.
+  APKMirror links can also be added on Home. When APKMirror refuses requests (it blocks some
+  networks), the scan says so and asks again at the next check.
+- **Choose which apps are checked** (*Settings → Sources → What to check*), like APK Updater:
+  system apps, apps from app stores (Play Store, Galaxy Store and others) and disabled apps,
+  each on or off.
+- **Drag pages down to close**: pages that slide up (What is this?, an app's page, Add, Import…)
+  follow your finger when you drag their top bar down, and close when you let go.
+
+### Changed
+- **Much faster checks**: up to 16 requests run at once, a slow or failing store gives up after
+  a few seconds instead of waiting and retrying, and preinstalled packages without a screen
+  (overlays, services) are skipped. Rows appear while the stores answer, with a count of what's
+  left ("12 of 140").
+- **Long-press keeps the app where it is**: the pressed card lifts a little in place, and the
+  menu opens below it, or above it when the card is low on the screen.
+- **The end-of-check message matches the page**: on Home it counts the apps you track ("Your
+  apps are up to date"), on Updates it waits for the whole check and counts every update there.
+
+### Fixed
+- **Cancel stops right away**: cancelling while Updatior was finding the file or waiting on a
+  stalled connection could stay on *Cancelling…* for a long time.
+- Updates that keep the same version name and only raise the build number now show it:
+  "1.0 (373) → 1.0 (444)".
+- Root module rows on *Updates* showed the *Module* tag twice.
+- Names with special characters from stores (such as "&") showed as codes.
+
 ## [1.7.0] - 2026-12-21
 
 ### Added
@@ -17,9 +50,6 @@ All notable changes to Updatior are listed here. Versions follow
 - **Installed apps** at the top of *Updates*: long-press (or tap) an app to open it, see its app
   info, hide it from updates or uninstall it.
 - **Edit link** in the Home long-press menu, to point a tracked app at another page.
-- **APKMirror** in *Settings → Sources*: long-press an app and choose *Find on APKMirror* to
-  open its APKMirror page in your browser. APKMirror doesn't let apps read its pages, so
-  Updatior can't check or download from it directly; pasting an APKMirror link explains this.
 - **Check for updates** button next to *Apps* on Home. Tapping the logo checks too, and it spins
   while checking.
 
