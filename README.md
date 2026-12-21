@@ -47,7 +47,8 @@ your tracked apps and settings. You don't need to come back here:
   and Magisk / KernelSU / APatch modules with an update link.
 - **Finds updates for the apps already on your phone**, even ones you don't track: the *Updates*
   page lists each store's newer build on its own row (GitHub, GitLab, F-Droid, IzzyOnDroid,
-  Aptoide, APKPure, Play), and *Settings → Sources* turns each store on or off.
+  Aptoide, APKPure, Play), and *Settings → Sources* turns each store on or off. APKMirror
+  pages open in your browser from the long-press menu.
 - **Updates in one tap, inside the app**: picks the right APK for your phone's processor,
   downloads it, and installs it. Downloads continue in the background, with their progress in a
   notification, and resume after a dropped connection.

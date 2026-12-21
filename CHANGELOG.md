@@ -17,6 +17,9 @@ All notable changes to Updatior are listed here. Versions follow
 - **Installed apps** at the top of *Updates*: long-press (or tap) an app to open it, see its app
   info, hide it from updates or uninstall it.
 - **Edit link** in the Home long-press menu, to point a tracked app at another page.
+- **APKMirror** in *Settings → Sources*: long-press an app and choose *Find on APKMirror* to
+  open its APKMirror page in your browser. APKMirror doesn't let apps read its pages, so
+  Updatior can't check or download from it directly; pasting an APKMirror link explains this.
 - **Check for updates** button next to *Apps* on Home. Tapping the logo checks too, and it spins
   while checking.
 
