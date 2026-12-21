@@ -63,11 +63,13 @@ your tracked apps and settings. You don't need to come back here:
   eight app icons, and what the *Updates* rows show.
 - **Performance settings**: screen refresh rate (30, 60, 90, 120 Hz or the fastest your screen
   has), animations and scan speed.
-- **APK Builder (Beta)**: turn an Android app's source code into an APK. Paste a link from
-  GitHub, GitLab, Codeberg or another Forgejo / Gitea server (or pick one of your own
-  repositories), and Updatior builds it on that host's CI with your account, or on your phone
-  through Termux, then offers to install it. Other developers' projects are forked to your
-  account first. A **Build Assistant**, with your own AI provider and key, explains failed
+- **APK Builder (Beta)**: turn an app's source code into an APK, whatever it's built with:
+  Java and Kotlin (Gradle), Flutter, React Native and Expo, Capacitor, Cordova, Rust
+  (cargo-apk), .NET MAUI and Kivy, or the project's own CI workflow when it uploads an APK.
+  Paste a link from GitHub, GitLab, Codeberg or another Forgejo / Gitea server (or pick one of
+  your own repositories), and Updatior builds it on that host's CI with your account, or on
+  your phone through Termux (Java and Kotlin apps), then offers to install it. Other
+  developers' projects are forked to your account first. A **Build Assistant**, with your own AI provider and key, explains failed
   builds and can try a fix on a separate branch. Builds on GitHub, GitLab and a Forgejo server
   have been tried with real accounts; Codeberg and Termux builds haven't been yet.
 - **Package installer** (*Settings → Extra features*): install APK, XAPK, APKM, APKS and
