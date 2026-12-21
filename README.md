@@ -37,15 +37,17 @@ Every release is signed with the same key, so a new version installs over the ol
 your tracked apps and settings. You don't need to come back here:
 
 - Updatior looks for a new version when it opens, and shows a notification when one is out.
-- *Settings → About → Check for app updates* lists every release's notes and installs the newest
-  one with your install method (Android installer, root, Shizuku or another installer ).
+- *Settings → Check for app updates* lists every release's notes and installs the newest
+  one with your install method (Android installer, root, Shizuku or another installer).
 
 ## What it does
 
 - **Tracks apps and modules from many sources**: GitHub, GitLab, Codeberg and other Gitea or
   Forgejo servers, F-Droid, IzzyOnDroid, Google Play, APKPure, Aptoide, Uptodown, Galaxy Store,
   and Magisk / KernelSU / APatch modules with an update link.
-- **Finds updates for the apps already on your phone**, even ones you don't track.
+- **Finds updates for the apps already on your phone**, even ones you don't track: the *Updates*
+  page lists each store's newer build on its own row (GitHub, GitLab, F-Droid, IzzyOnDroid,
+  Aptoide, APKPure, Play), and *Settings → Sources* turns each store on or off.
 - **Updates in one tap, inside the app**: picks the right APK for your phone's processor,
   downloads it, and installs it. Downloads continue in the background, with their progress in a
   notification, and resume after a dropped connection.
@@ -53,7 +55,6 @@ your tracked apps and settings. You don't need to come back here:
   is signed with the same key.
 - **Install methods**: the Android installer, root (Magisk, KernelSU, APatch), Shizuku (forks
   included), or another installer app such as SAI or App Manager.
-- **Pick the store for each app**: Updatior asks every store and recommends the best match.
 - **Hide apps, ignore a version, pin apps**, and import or export your list.
 - **Make it yours**: colour themes with pure black, fonts, text size, corner roundness, motion,
   and eight app icons.

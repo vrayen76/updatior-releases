@@ -3,6 +3,43 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [1.7.0] - 2026-12-21
+
+### Added
+- **Updates works like APK Updater**: every store that has a newer build of an installed app
+  gets its own row, next to the app's other rows, with the version, version codes and the start
+  of the changelog. Stores asked: GitHub and GitLab (well-known open-source apps), F-Droid,
+  IzzyOnDroid, Aptoide, APKPure and Play (Alpha). System apps that came with the phone (Gemini,
+  WebView, Facebook…) are checked too. A tap no longer opens a store chooser: use *Update* or
+  long-press.
+- **Settings → Sources**: a switch for each store, plus system apps, root modules and the
+  hidden apps list.
+- **Installed apps** at the top of *Updates*: long-press (or tap) an app to open it, see its app
+  info, hide it from updates or uninstall it.
+- **Edit link** in the Home long-press menu, to point a tracked app at another page.
+- **Check for updates** button next to *Apps* on Home. Tapping the logo checks too, and it spins
+  while checking.
+
+### Changed
+- **Home shows only the apps you added**; updates found on the phone stay on *Updates*.
+- **Settings is reorganised** into Sources, Updates, Installing, Appearance and Backup, each on
+  its own page. The Installed tab is gone: the bottom bar has Home, Updates and Settings.
+- **Update counts** use a bold, rounded figure that stays readable and fits from 0 to 999+, on
+  the Updates card and in the bottom bar badge.
+- **Smoother start**: the launch check waits until the first screen has settled, and the screen
+  is refreshed at most a few times a second while checks run.
+
+### Fixed
+- **False updates**: a build is offered only when it is really newer. Version codes decide when
+  both are known, so a "-release" name can no longer beat a higher "-beta" build (Gboard).
+- **Root modules installed with KernelSU forks** (such as FinaSU) are found by their update link
+  or name when their id differs from the tracked one, so their installed version shows. When it
+  can't be read, the app page says so instead of showing a guess.
+- **Updatior's own link** (and package) is refused everywhere: adding, importing and editing a
+  link.
+- Messages at the bottom of the screen no longer cut off their second line.
+- Two updates of the same app can no longer run at once.
+
 ## [1.6.0] - 2026-12-20
 
 ### Added
