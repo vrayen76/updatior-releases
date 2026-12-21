@@ -48,12 +48,14 @@ your tracked apps and settings. You don't need to come back here:
 - **Finds updates for the apps already on your phone**, even ones you don't track: the *Updates*
   page lists each store's newer build on its own row (GitHub, GitLab, F-Droid, IzzyOnDroid,
   Aptoide, APKPure, APKMirror, Play), and *Settings → Sources* turns each store, system apps,
-  apps from app stores and disabled apps on or off. If you have an APKMirror API key, you can
-  add it there for more exact APKMirror results; without one, APKMirror works as before.
+  apps from app stores and disabled apps on or off. APKMirror's API is built in, so its results
+  are exact (version codes, signatures, processor) with nothing to set up; you can add a key of
+  your own there to use instead.
 - **Updates in one tap, inside the app**: picks the right APK for your phone's processor,
   downloads it, and installs it. *Update all* downloads several apps at once (you choose how
-  many in *Settings → Performance*), and install prompts come one at a time. Downloads continue in the background, with their progress in a
-  notification, and resume after a dropped connection.
+  many in *Settings → Performance*), and install prompts come one at a time. Downloads continue
+  in the background, with their progress in a notification, and resume after a dropped
+  connection.
 - **Safe installs**: checks that each file is the right app, isn't older than what you have, and
   is signed with the same key.
 - **Install methods**: the Android installer, root (Magisk, KernelSU, APatch), Shizuku (forks
@@ -69,8 +71,9 @@ your tracked apps and settings. You don't need to come back here:
   Paste a link from GitHub, GitLab, Codeberg or another Forgejo / Gitea server (or pick one of
   your own repositories), and Updatior builds it on that host's CI with your account, or on
   your phone through Termux (Java and Kotlin apps), then offers to install it. Other
-  developers' projects are forked to your account first. A **Build Assistant**, with your own AI provider and key, explains failed
-  builds and can try a fix on a separate branch. Builds on GitHub, GitLab and a Forgejo server
+  developers' projects are forked to your account first. A **Build Assistant**, with your own AI
+  provider and key (Anthropic, OpenAI or any OpenAI-compatible server), explains failed builds
+  and can try a fix on a separate branch. Builds on GitHub, GitLab and a Forgejo server
   have been tried with real accounts; Codeberg and Termux builds haven't been yet.
 - **Package installer** (*Settings → Extra features*): install APK, XAPK, APKM, APKS and
   split-APK files from a file or a link, with the parts that fit your phone picked for you and
