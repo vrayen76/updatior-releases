@@ -38,7 +38,7 @@ your tracked apps and settings. You don't need to come back here:
 
 - Updatior looks for a new version when it opens, and shows a notification when one is out.
 - *Settings → About → Check for app updates* lists every release's notes and installs the newest
-  one with your install method (Android installer, root, Shizuku or another installer).
+  one with your install method (Android installer, root, Shizuku or another installer ).
 
 ## What it does
 
