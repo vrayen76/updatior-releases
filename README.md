@@ -48,9 +48,11 @@ your tracked apps and settings. You don't need to come back here:
 - **Finds updates for the apps already on your phone**, even ones you don't track: the *Updates*
   page lists each store's newer build on its own row (GitHub, GitLab, F-Droid, IzzyOnDroid,
   Aptoide, APKPure, APKMirror, Play), and *Settings → Sources* turns each store, system apps,
-  apps from app stores and disabled apps on or off.
+  apps from app stores and disabled apps on or off. If you have an APKMirror API key, you can
+  add it there for more exact APKMirror results; without one, APKMirror works as before.
 - **Updates in one tap, inside the app**: picks the right APK for your phone's processor,
-  downloads it, and installs it. Downloads continue in the background, with their progress in a
+  downloads it, and installs it. *Update all* downloads several apps at once (you choose how
+  many in *Settings → Performance*), and install prompts come one at a time. Downloads continue in the background, with their progress in a
   notification, and resume after a dropped connection.
 - **Safe installs**: checks that each file is the right app, isn't older than what you have, and
   is signed with the same key.

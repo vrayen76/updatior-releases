@@ -3,6 +3,38 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [1.8.0] - 2026-12-21
+
+### Added
+- **Several downloads at once**: *Update all* (and tapping *Update* on more than one app) now
+  downloads up to 3 apps at the same time instead of one after another. Choose 1 to 5 in
+  *Settings → Performance → Downloads at once*. Install prompts still appear one at a time, so
+  they never cover each other; an app that finished downloading shows "waiting to install".
+- **APKMirror API key** (*Settings → Sources*, under APKMirror): if you have an APKMirror API
+  key, add it and the scan asks APKMirror's API for all your apps at once, matching the exact
+  version code, the signing key, your phone's CPU and Android version, like APK Updater does.
+  The status line under the field says whether the key works. Without a key nothing changes:
+  APKMirror is read from its public pages as before, and a key that stops working falls back
+  to them by itself.
+
+### Changed
+- **Picking several installed apps looks better**: the long-press menu now shows up to three
+  of the picked apps' icons side by side with the number picked, "N apps selected" and their
+  names, which reads the same for 3 apps or 50. The bar above the list stays in place while
+  you pick, so the list never jumps, and picked rows are easier to tell apart.
+
+### Fixed
+- **APKMirror's public pages are gentler**: new apps are looked up 40 per scan (the rest on
+  the next scan, already-found apps are always checked), and the scan waits longer between
+  pages each time APKMirror pushes back, so it finds more updates before giving up.
+
+## [1.7.8] - 2026-12-21
+
+### Fixed
+- Test and beta builds (such as microG RE "7.6.3-dev.2") are shown again when
+  *Show beta and test builds* is on: the installed-app scan now follows that
+  setting instead of always hiding them.
+
 ## [1.7.7] - 2026-12-21
 
 ### Added
