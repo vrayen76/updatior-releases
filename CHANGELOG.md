@@ -24,6 +24,9 @@ All notable changes to Updatior are listed here. Versions follow
   you pick, so the list never jumps, and picked rows are easier to tell apart.
 
 ### Fixed
+- **Pages open at the top again**: opening an app (or any other page) after leaving it
+  scrolled down, for example to *Include pre-releases*, now starts at the top instead of
+  where you left it.
 - **APKMirror's public pages are gentler**: new apps are looked up 40 per scan (the rest on
   the next scan, already-found apps are always checked), and the scan waits longer between
   pages each time APKMirror pushes back, so it finds more updates before giving up.
