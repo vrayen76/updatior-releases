@@ -3,6 +3,49 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [1.7.7] - 2026-12-21
+
+### Added
+- **Settings → Performance**: pick the screen's refresh rate (Auto, 30, 60, 90, 120 Hz or the
+  fastest your screen has), turn animations on or off, choose how many stores the scan asks at
+  once (Gentle, Balanced, Fast), and keep downloaded updates until they're installed.
+- **More ways to make it yours** (*Settings → Appearance*): show or hide package names, What's
+  new and build numbers on *Updates* rows, compact rows, the update count on the Updates tab,
+  and vibration on presses.
+- **Read the whole changelog**: tap the What's new lines on an *Updates* row (or *Show more*)
+  to open the full changelog, and tap again to fold it.
+- **Pick several installed apps**: on *Updates → Installed apps*, a tap picks an app and a
+  long-press on a picked app acts on all of them: hide them all from updates, show them again,
+  or uninstall them all.
+- **No second download after a dismissed prompt**: if you close Android's install prompt and
+  tap *Update* again for the same version, the file already downloaded is installed again
+  straight away.
+
+### Changed
+- **Home and Updates check separately**: Home's *Check for updates* (and its logo) checks only
+  the apps you added on Home, and *Updates → Check now* checks only the apps on your phone. Each
+  page's spinner turns only for its own check.
+- **Tapping the current tab scrolls smoothly to the top** instead of jumping there.
+- **Only What is this? closes by dragging down**, and it has no back button. Every other page
+  keeps its back button (dragging them down is gone).
+- **Finding updates is more accurate**:
+  - each APKMirror match is checked against the app's own Play link, so a look-alike name (such
+    as another "System launcher") is never offered as your app's update;
+  - APKMirror builds that keep the version name ("17" → "17") are compared by their build
+    numbers;
+  - APKMirror is asked more patiently, waiting a little longer after each refusal before giving
+    up;
+  - a store answer that fails is asked again (in smaller parts if needed), so a bad answer no
+    longer drops dozens of apps from the check;
+  - Aptoide is asked about preinstalled apps too (only builds signed like yours are shown).
+
+### Fixed
+- A store build with a **lower build number** was offered as an update when its version name
+  looked newer (App vault 13.70.2 with an older build than 13.33.61).
+- Test builds ("7.6.3-dev.2") were offered for apps that run stable versions.
+- On *Installed apps*, a tap opened the long-press menu.
+- Long changelogs were cut through the middle of a line.
+
 ## [1.7.5] - 2026-12-21
 
 ### Added

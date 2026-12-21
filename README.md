@@ -58,7 +58,9 @@ your tracked apps and settings. You don't need to come back here:
   included), or another installer app such as SAI or App Manager.
 - **Hide apps, ignore a version, pin apps**, and import or export your list.
 - **Make it yours**: colour themes with pure black, fonts, text size, corner roundness, motion,
-  and eight app icons.
+  eight app icons, and what the *Updates* rows show.
+- **Performance settings**: screen refresh rate (30, 60, 90, 120 Hz or the fastest your screen
+  has), animations and scan speed.
 
 ## Permissions
 
