@@ -3,6 +3,59 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [1.8.2] - 2026-12-21
+
+### Added
+- **APK Builder (Beta)**, a new tab between *Updates* and *Settings*: turn an Android app's
+  source code into an APK you can install.
+  - **Add a project** by pasting a link from GitHub, GitLab (also self-hosted), Codeberg or any
+    Forgejo / Gitea server, or pick one of your own repositories (forks included) under *My
+    repositories*. Public projects from other developers work too, even ones with no
+    releases. Updatior reads the project first and turns away anything that isn't an Android
+    app (it finds the app module, the Java version it needs and whether it has native code).
+  - **Build on the host's CI** (GitHub Actions, GitLab CI/CD, Codeberg / Forgejo Actions):
+    Updatior commits its build file to a separate `updatior/build` branch, runs it with your
+    account, follows the steps live, shows the log and downloads the finished APK. A project
+    you can't push to is forked to your account first (one tap), and a fork can be synced
+    with its original.
+  - **Build on this phone** through [Termux](https://termux.dev) (Java, Gradle and the
+    Android SDK for ARM64), set up from *Settings → APK Builder*. Choose the method per
+    project; when the chosen one can't be used, *Build* uses the other and says so.
+  - **After a build** the APK (or the artifact ZIP, which is unpacked and searched for APKs,
+    including split APKs) opens in the package installer with an *Install* button, or installs
+    by itself if *Install when built* is on. Every build is kept in the project's history with
+    its log, branch and result.
+  - **Build Assistant**: bring your own AI provider and key (Anthropic, OpenAI or any
+    OpenAI-compatible server; models are listed from the provider). When a build fails it
+    reads the log (and, if you allow it, the build files), explains what went wrong and
+    suggests changes. Changes you approve are committed to a new `updatior/fix-…` branch and
+    built again; your own branches are never changed.
+  - **Accounts** (*Settings → Accounts*): link GitHub, GitLab, Codeberg or another server with
+    an access token; the page says which permissions the token needs and opens the page that
+    makes one. Tokens are kept in the phone's secure storage (Android Keystore), never in the
+    settings file, and are never written into build files or logs: CI builds use the host's
+    own short-lived job token.
+- **Package installer** (*Settings → Extra features*): install APK, XAPK, APKM, APKS and
+  split-APK ZIP files from a file or a download link, or by opening or sharing them to
+  Updatior. Each file is opened and read rather than guessed from its name: Updatior finds the
+  base APK(s), the splits (CPU, screen density, language, features) and OBB data, picks the
+  splits that fit this phone, shows what it will install and why it left anything out, and
+  installs with any install method, placing OBB files where the game expects them (root or
+  Shizuku) or in *Downloads* otherwise. Encrypted APKM files are recognised and explained
+  instead of failing halfway.
+
+### Tested
+- Tried with real accounts. On **GitLab**: linking, listing your repositories, reading a
+  project, forking, branches, bringing a fork up to date, starting a pipeline and the Build
+  Assistant's fix branch all work; GitLab only runs pipelines for verified accounts, which
+  Updatior now says in so many words. On **Forgejo**: linking (including a server that
+  redirects to another address), listing, reading a project, committing the build file,
+  starting the run, following it and stopping it all work; the test server had no runner, so
+  the build itself could not run there.
+- Not tried yet: **GitHub** and **Codeberg** accounts, Termux builds, the Build Assistant with
+  a real AI provider (only with a stand-in server), and installing a built APK on a phone.
+  That's why the APK Builder is marked Beta: please report anything that doesn't work.
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

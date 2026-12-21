@@ -63,6 +63,16 @@ your tracked apps and settings. You don't need to come back here:
   eight app icons, and what the *Updates* rows show.
 - **Performance settings**: screen refresh rate (30, 60, 90, 120 Hz or the fastest your screen
   has), animations and scan speed.
+- **APK Builder (Beta)**: turn an Android app's source code into an APK. Paste a link from
+  GitHub, GitLab, Codeberg or another Forgejo / Gitea server (or pick one of your own
+  repositories), and Updatior builds it on that host's CI with your account, or on your phone
+  through Termux, then offers to install it. Other developers' projects are forked to your
+  account first. A **Build Assistant**, with your own AI provider and key, explains failed
+  builds and can try a fix on a separate branch. Builds on GitLab and on a Forgejo server have
+  been tried with real accounts; GitHub, Codeberg and Termux builds haven't been yet.
+- **Package installer** (*Settings → Extra features*): install APK, XAPK, APKM, APKS and
+  split-APK files from a file or a link, with the parts that fit your phone picked for you and
+  OBB data put in place.
 
 ## Permissions
 
@@ -76,9 +86,12 @@ your tracked apps and settings. You don't need to come back here:
 | Ignore battery optimisations | Asked once, so Android doesn't pause downloads |
 | Shizuku | Only if you choose Shizuku as the install method |
 | Vibration | Haptic feedback |
+| Run commands in Termux | Only for APK Builder builds on your phone, after you allow it |
 
-Updatior has no accounts, ads or analytics. It talks only to the stores and repositories you
-track, and keeps your list on your phone.
+Updatior has no accounts of its own, ads or analytics. It talks only to the stores and
+repositories you track, and keeps your list on your phone. If you link a GitHub, GitLab,
+Codeberg or Forgejo account, or an AI provider, for the APK Builder, its token or key stays
+encrypted on your phone and is sent only to that service.
 
 ## Verify the APK
 
