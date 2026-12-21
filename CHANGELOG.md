@@ -25,6 +25,9 @@ All notable changes to Updatior are listed here. Versions follow
     including split APKs) opens in the package installer with an *Install* button, or installs
     by itself if *Install when built* is on. Every build is kept in the project's history with
     its log, branch and result.
+  - **Builds keep going in the background**: a notification shows the build while it runs,
+    and a CI build that was still running when Updatior was closed is picked up again the next
+    time it opens, then downloaded and offered for install as usual.
   - **Build Assistant**: bring your own AI provider and key (Anthropic, OpenAI or any
     OpenAI-compatible server; models are listed from the provider). When a build fails it
     reads the log (and, if you allow it, the build files), explains what went wrong and
@@ -45,14 +48,16 @@ All notable changes to Updatior are listed here. Versions follow
   instead of failing halfway.
 
 ### Tested
-- Tried with real accounts. On **GitLab**: linking, listing your repositories, reading a
+- Tried with real accounts. On **GitHub**: forking another developer's app (MaterialFiles),
+  building it on GitHub Actions from a phone, and downloading and reading the APK all work.
+  On **GitLab**: linking, listing your repositories, reading a
   project, forking, branches, bringing a fork up to date, starting a pipeline and the Build
   Assistant's fix branch all work; GitLab only runs pipelines for verified accounts, which
   Updatior now says in so many words. On **Forgejo**: linking (including a server that
   redirects to another address), listing, reading a project, committing the build file,
   starting the run, following it and stopping it all work; the test server had no runner, so
   the build itself could not run there.
-- Not tried yet: **GitHub** and **Codeberg** accounts, Termux builds, the Build Assistant with
+- Not tried yet: **Codeberg** accounts, Termux builds, the Build Assistant with
   a real AI provider (only with a stand-in server), and installing a built APK on a phone.
   That's why the APK Builder is marked Beta: please report anything that doesn't work.
 
