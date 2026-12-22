@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Updatior: every Android app update in one place</title>
+<meta name="description" content="Updatior finds, downloads and installs updates for your Android apps from GitHub, F-Droid, Google Play, APKMirror, APKPure and more. Free, with no ads or analytics.">
+<link rel="canonical" href="https://vrayen76.github.io/updatior-releases/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Still updating your apps one by one?">
+<meta property="og:description" content="Updatior finds, downloads and installs every update from one place. Free for Android 8 and newer.">
+<meta property="og:url" content="https://vrayen76.github.io/updatior-releases/">
+<meta property="og:image" content="https://vrayen76.github.io/updatior-releases/art/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Updatior app next to the words: every Android app update in one place">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="art/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="art/icon.png">
+<link rel="preload" href="fonts/GoogleSansFlex-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/UpdatiorDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to the app</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-get" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="ar" d="M12 3v10M7.5 9l4.5 4.5L16.500 9"/><path d="M6 20h12"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.200v13.600c0 .9 1 1.500 1.800 1l10.600-6.800c.7-.5.7-1.500 0-2L9.800 4.200C9 3.700 8 4.300 8 5.200z" fill="currentColor"/></symbol>
+  <symbol id="logo" viewBox="60 60 420 400"><path d="M325.500 125.300A148 148 0 1 1 157 146" fill="none" stroke="var(--accent)" stroke-width="46" stroke-linecap="round"/><path d="M261.200 108.100 344.300 90 306.700 160.600Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="18" stroke-linejoin="round"/><path d="M256 170V300M200 252l56 56 56-56M196 350H316" fill="none" stroke="#fff" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><path d="M420 58c4 24 14 34 38 38-24 4-34 14-38 38-4-24-14-34-38-38 24-4 34-14 38-38z" fill="#FFB59C"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#start" aria-label="Updatior, back to the start"><svg aria-hidden="true"><use href="#logo"/></svg><span>Updatior</span></a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#app">The app</a><a href="#sources">Sources</a><a href="#builder">Builder</a><a href="#themes">Themes</a><a href="#film">Video</a><a href="#get">Install</a>
+  </nav>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="btn small" data-apk href="https://github.com/vrayen76/updatior-releases/releases/latest"><svg aria-hidden="true"><use href="#i-get"/></svg><span>Download</span></a>
+</header>
+
+<main>
+<!-- the problem, then the punchline: one stage that stays put while you scroll -->
+<section class="opening" id="start">
+  <div class="stage">
+    <div class="pit" id="pit" aria-hidden="true"></div>
+    <div class="hero" id="hero">
+      <h1><span class="s">Still</span> <span class="s">updating</span> <br class="wide"><span class="s">your</span> <span class="s">apps</span> <br class="wide"><span class="s y">one</span> <span class="s y">by</span> <span class="s y">one?</span></h1>
+      <p class="lead"><span>Updatior finds, downloads and installs every update from one place.</span></p>
+      <div class="row">
+        <a class="btn dark" data-apk href="https://github.com/vrayen76/updatior-releases/releases/latest"><svg aria-hidden="true"><use href="#i-get"/></svg><span>Download Updatior</span></a>
+        <button class="btn white" id="byhand">Update 47 apps by hand</button>
+      </div>
+      <p class="count" id="count" aria-live="polite" hidden></p>
+    </div>
+    <div class="veil" id="veil"></div>
+    <p class="punch" id="yeah">yeah…</p>
+    <p class="punch big" id="nope"><span>fuck</span><span>that.</span></p>
+    <div class="reveal" id="reveal">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="logo3d" id="logo3d"><img src="art/logo.webp" width="900" height="900" alt="" decoding="async"><video id="logovid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <h2>Here’s Updatior</h2>
+      <p>One Android app that keeps all your other apps up to date.</p>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="holder"><div class="phone" id="phone">
+    <video data-clip="updates" poster="app/updates.webp" muted loop playsinline preload="none" aria-label="Updatior’s Updates page, scrolling through new versions from different stores"></video>
+    <video data-clip="sources" poster="app/sources.webp" muted loop playsinline preload="none" aria-label="Updatior’s Sources page, with a switch for each store"></video>
+    <video data-clip="update-all" poster="app/update-all.webp" muted loop playsinline preload="none" aria-label="Update all: downloads fill up, install, and the page ends at You’re up to date"></video>
+    <i class="cam"></i>
+  </div></div>
+  <div class="steps">
+    <article class="step"><div><h2>Every update.</h2><p>Updatior checks the apps already on your phone and lists what’s new: the version you have, the version you could have, and what changed.</p></div></article>
+    <article class="step"><div><h2>Every source.</h2><p>GitHub, GitLab, F-Droid, IzzyOnDroid, Aptoide, APKPure, APKMirror and Google Play. Each one has its own switch, so you decide who gets asked.</p></div></article>
+    <article class="step"><div><h2>Hit update all.</h2><p>It picks the right APK for your phone, downloads several at once and installs them. With root or Shizuku that’s silent. Otherwise Android asks you to confirm each app.</p></div></article>
+  </div>
+</section>
+
+<section class="grass" id="grass">
+  <img class="hills" src="art/hills.webp" alt="" loading="lazy" decoding="async">
+  <img class="toy sun" src="art/sun.webp" alt="" loading="lazy"><img class="toy cloud c1" src="art/cloud.webp" alt="" loading="lazy"><img class="toy cloud c2" src="art/cloud.webp" alt="" loading="lazy">
+  <div class="say"><h2>Now go touch grass.</h2><p>Go on, touch it. Your downloads keep running in the background.</p></div>
+  <canvas id="blades" aria-hidden="true"></canvas>
+  <div class="fly" id="fly" aria-hidden="true"><img src="art/butterfly.webp" alt="" loading="lazy"></div>
+</section>
+
+<section class="sources" id="sources">
+  <div class="in">
+    <h2>Eleven places to look. You only open one.</h2>
+    <p class="wide-p">Pick a store to see how Updatior works with it, or just throw them around.</p>
+    <p class="answer" id="answer" aria-live="polite"></p>
+  </div>
+  <div class="ball" id="ball"></div>
+  <p class="in after">You can also paste a package name, an app’s name, or a Magisk, KernelSU or APatch module.</p>
+</section>
+
+<section class="builder" id="builder">
+  <div class="in two">
+    <div>
+      <h2>No APK? Paste the repo.</h2>
+      <p>The APK Builder turns an app’s source code into an APK you can install. It’s in beta, and it’s a little bit magic.</p>
+      <form class="paste" id="paste"><label for="repo">App repository</label><div><input id="repo" readonly placeholder="https://gitlab.com/owner/app" value=""><button class="btn" id="pastebtn" type="submit">Paste a link</button></div></form>
+      <ul class="facts">
+        <li><b>Builds with your own account</b> on GitHub, GitLab or Forgejo, or on your phone through Termux for Java and Kotlin apps.</li>
+        <li><b>Made for Gradle, Flutter, React Native, Capacitor, Cordova, Rust, .NET and Kivy.</b> Not every type has been tried yet, so expect a few surprises.</li>
+        <li><b>Shows the log while it builds</b>, then offers to install the result.</li>
+      </ul>
+    </div>
+    <div class="works" id="works">
+      <img class="machine" src="art/machine.webp" alt="A toy machine that swallows code and hands you a parcel" loading="lazy" width="800" height="800">
+      <div class="phone mini"><video id="bvid" src="app/builder.mp4" poster="app/builder.webp" muted playsinline preload="none" aria-label="The APK Builder: a repository link is added, the build runs, and the APK is ready to install. The build is a demonstration."></video><i class="cam"></i></div>
+      <p class="really" id="really" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="themes" id="themes">
+  <div class="in two">
+    <div>
+      <h2>Make it match your mood.</h2>
+      <p>Nine colour themes, or a hue of your own. There’s pure black, light mode, eight fonts and eight app icons too. Pick one and this page changes with it.</p>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour theme"></div>
+    </div>
+    <div class="phone still"><img id="themeshot" src="app/theme-0.webp" alt="The Updates page in the Blossom theme" width="540" height="1169" loading="lazy"><i class="cam"></i></div>
+  </div>
+</section>
+
+<section class="careful" id="careful">
+  <div class="in">
+    <h2>It’s fussy about what it installs.</h2>
+    <dl>
+      <div><dt>The right file</dt><dd>Before installing, Updatior checks that the file is the right app, isn’t older than yours, and is signed with the same key.</dd></div>
+      <div><dt>Your way of installing</dt><dd>Android’s own installer, root, Shizuku, or another installer app such as SAI or App Manager.</dd></div>
+      <div><dt>Any package</dt><dd>APK, XAPK, APKM, APKS and split APKs, from a file or a link, with the parts that fit your phone picked for you.</dd></div>
+      <div><dt>Nobody watching</dt><dd>No ads, no analytics, no Updatior account. Your app list stays on your phone.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="in two">
+    <div><h2>The whole story, in 29 seconds.</h2><p>Sound on. There’s exactly one swear word, and you’ve probably guessed which.</p></div>
+    <div class="screen" id="screen"><video id="promo" poster="art/poster.webp" preload="none" playsinline controlslist="nodownload"><source src="updatior-promo.mp4" type="video/mp4"></video><button class="btn dark playbtn" id="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play the video</span></button></div>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="in">
+    <h2>Update like you have a life.</h2>
+    <a class="btn dark huge" data-apk href="https://github.com/vrayen76/updatior-releases/releases/latest"><svg aria-hidden="true"><use href="#i-get"/></svg><span>Download the APK</span></a>
+    <p class="ver" id="ver">Free, for Android 8 and newer on 64-bit phones.</p>
+    <ol class="three">
+      <li><b>Download</b> the APK on your phone.</li>
+      <li><b>Open it</b>, and allow your browser to install apps if Android asks.</li>
+      <li><b>Tap Check now</b> on the Updates page.</li>
+    </ol>
+    <div class="faq">
+      <details><summary>How does Google Play work without signing in?</summary><p>Updatior reads the version on the Play listing and downloads the matching copy from APKPure or Aptoide, because Play itself needs a Google account sign-in. This source is marked Alpha.</p></details>
+      <details><summary>Can it update everything in one tap?</summary><p>Update all covers every store except APKMirror. Its updates open the release page in your browser, and you download the file there.</p></details>
+      <details><summary>Will my phone run it?</summary><p>Android 8.0 or newer on a 64-bit phone (arm64-v8a), or an x86_64 emulator. Phones that only run 32-bit Android aren’t supported.</p></details>
+      <details><summary>How do I know the APK is really yours?</summary><p>Every release is signed with the same certificate. Run <code>apksigner verify --print-certs</code> on the file and compare the SHA-256:</p><code class="cert">26:80:60:6D:B5:41:00:A1:D2:74:85:54:32:8E:1C:AF:88:FE:1B:67:40:92:C7:13:23:BE:2F:6B:3E:73:0E:48</code></details>
+      <details><summary>How does Updatior update itself?</summary><p>It looks for a new version when it opens and tells you with a notification. New versions install over the old one and keep your apps and settings.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Found a bug, or a store it gets wrong? <a href="https://github.com/vrayen76/updatior-releases/issues">Tell me on GitHub</a>.</p>
+  <p><a href="https://github.com/vrayen76/updatior-releases/releases">All releases</a> <a href="https://github.com/vrayen76/updatior-releases/blob/main/CHANGELOG.md">What’s changed</a> <a href="https://github.com/vrayen76/updatior-releases#readme">Full guide</a></p>
+  <p class="tiny">App and store names belong to their owners. Updatior isn’t affiliated with them.</p>
+</footer>
+<script src="vendor/matter.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
