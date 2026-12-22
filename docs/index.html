@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="art/icon.png">
 <link rel="preload" href="fonts/GoogleSansFlex-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/UpdatiorDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#app">Skip to the app</a>
@@ -58,7 +58,7 @@
     <p class="punch big" id="nope"><span>fuck</span><span>that.</span></p>
     <div class="reveal" id="reveal">
       <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="logo3d" id="logo3d"><img src="art/logo.webp" width="900" height="900" alt="" decoding="async"><video id="logovid" data-src="art/logo.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="logo3d" id="logo3d"><img src="art/logo.webp" width="900" height="900" alt="" decoding="async"><video id="logovid" data-src="art/logo.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       <h2>Here’s Updatior</h2>
       <p>One Android app that keeps all your other apps up to date.</p>
     </div>
@@ -81,10 +81,10 @@
 
 <section class="grass" id="grass">
   <img class="hills" src="art/hills.webp" alt="" loading="lazy" decoding="async">
-  <img class="toy sun" src="art/sun.webp" alt="" loading="lazy"><img class="toy cloud c1" src="art/cloud.webp" alt="" loading="lazy"><img class="toy cloud c2" src="art/cloud.webp" alt="" loading="lazy">
+  <img class="toy sun" src="art/sun.webp" alt="" loading="lazy" decoding="async"><img class="toy cloud c1" src="art/cloud.webp" alt="" loading="lazy" decoding="async"><img class="toy cloud c2" src="art/cloud.webp" alt="" loading="lazy" decoding="async">
   <div class="say"><h2>Now go touch grass.</h2><p>Go on, touch it. Your downloads keep running in the background.</p></div>
   <canvas id="blades" aria-hidden="true"></canvas>
-  <div class="fly" id="fly" aria-hidden="true"><img src="art/butterfly.webp" alt="" loading="lazy"></div>
+  <div class="fly" id="fly" aria-hidden="true"><img src="art/butterfly.webp" alt="" loading="lazy" decoding="async"></div>
 </section>
 
 <section class="sources" id="sources">
@@ -110,8 +110,8 @@
       </ul>
     </div>
     <div class="works" id="works">
-      <img class="machine" src="art/machine.webp" alt="A toy machine that swallows code and hands you a parcel" loading="lazy" width="800" height="800">
-      <div class="phone mini"><video id="bvid" src="app/builder.mp4" poster="app/builder.webp" muted playsinline preload="none" aria-label="The APK Builder: a repository link is added, the build runs, and the APK is ready to install. The build is a demonstration."></video><i class="cam"></i></div>
+      <img class="machine" src="art/machine.webp" alt="A toy machine that swallows code and hands you a parcel" loading="lazy" decoding="async" width="800" height="800">
+      <div class="phone mini"><video id="bvid" src="app/builder.mp4?v=2" poster="app/builder.webp" muted playsinline preload="none" aria-label="The APK Builder: a repository link is added, the build runs, and the APK is ready to install. The build is a demonstration."></video><i class="cam"></i></div>
       <p class="really" id="really" aria-live="polite"></p>
     </div>
   </div>
@@ -124,7 +124,7 @@
       <p>Nine colour themes, or a hue of your own. There’s pure black, light mode, eight fonts and eight app icons too. Pick one and this page changes with it.</p>
       <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour theme"></div>
     </div>
-    <div class="phone still"><img id="themeshot" src="app/theme-0.webp" alt="The Updates page in the Blossom theme" width="540" height="1169" loading="lazy"><i class="cam"></i></div>
+    <div class="phone still"><img id="themeshot" src="app/theme-0.webp" alt="The Updates page in the Blossom theme" width="540" height="1169" loading="lazy" decoding="async"><i class="cam"></i></div>
   </div>
 </section>
 
@@ -174,6 +174,6 @@
   <p class="tiny">App and store names belong to their owners. Updatior isn’t affiliated with them.</p>
 </footer>
 <script src="vendor/matter.min.js" defer></script>
-<script src="main.js" defer></script>
+<script src="main.js?v=2" defer></script>
 </body>
 </html>
