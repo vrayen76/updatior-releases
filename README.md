@@ -61,6 +61,7 @@ your tracked apps and settings. You don't need to come back here:
 - **Install methods**: the Android installer, root (Magisk, KernelSU, APatch), Shizuku (forks
   included), or another installer app such as SAI or App Manager.
 - **Hide apps, ignore a version, pin apps**, and import or export your list.
+- **Installed apps** (top of *Updates*): open, hide or uninstall any app, or several at once.
 - **Make it yours**: colour themes with pure black, fonts, text size, corner roundness, motion,
   eight app icons, and what the *Updates* rows show.
 - **Performance settings**: screen refresh rate (30, 60, 90, 120 Hz or the fastest your screen
@@ -70,9 +71,8 @@ your tracked apps and settings. You don't need to come back here:
   (cargo-apk), .NET MAUI and Kivy, or the project's own CI workflow when it uploads an APK.
   Paste a link from GitHub, GitLab, Codeberg or another Forgejo / Gitea server (or pick one of
   your own repositories), and Updatior builds it on that host's CI with your account, or on
-  your phone through Termux (Java and Kotlin apps), then offers to install it. The log shows up while the build
-  runs. Other
-  developers' projects are forked to your account first. A **Build Assistant**, with your own AI
+  your phone through Termux (Java and Kotlin apps), then offers to install it. You can follow the log while it builds, and builds
+  keep going in the background. Other developers' projects are forked to your account first. A **Build Assistant**, with your own AI
   provider and key (Anthropic, OpenAI or any OpenAI-compatible server), explains failed builds
   and can try a fix on a separate branch. GitHub, GitLab and a Forgejo server have been
   tried with real accounts, and Termux builds with a real app; Codeberg hasn't been yet.
