@@ -5,31 +5,71 @@
 <h1 align="center">Updatior</h1>
 
 <p align="center">
-  One place to track and install updates for your Android apps and root modules, from almost any store.<br>
-  Material&nbsp;3&nbsp;Expressive design, written in Rust.
+  <b>Stop updating your Android apps one by one.</b><br>
+  One app that finds, downloads and installs updates for your apps and root modules, from almost any store.
 </p>
 
 <p align="center">
   <a href="https://github.com/vrayen76/updatior-releases/releases/latest"><img src="https://img.shields.io/github/v/release/vrayen76/updatior-releases?color=f4a8c8&label=latest" alt="Latest release"></a>
   <a href="https://github.com/vrayen76/updatior-releases/releases"><img src="https://img.shields.io/github/downloads/vrayen76/updatior-releases/total?color=c9b6ff" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white" alt="Android 8.0+">
+  <img src="https://img.shields.io/badge/ads%20%26%20analytics-none-ffc3ae" alt="No ads or analytics">
 </p>
 
 <p align="center">
-  <img src="assets/showcase.png" alt="Updatior screenshots">
+  <a href="https://github.com/vrayen76/updatior-releases/releases/latest"><img src="https://img.shields.io/badge/Download_the_APK-f4a8c8?style=for-the-badge&logo=android&logoColor=2e0f2b" height="44" alt="Download the APK"></a>
 </p>
 
-This repository hosts the official **Updatior releases**: the signed APKs and their release
-notes. Updatior checks this repository for its own updates.
+<p align="center">
+  <a href="https://github.com/vrayen76/updatior-releases/raw/main/assets/updatior-promo.mp4"><img src="assets/promo-preview.webp" width="320" alt="Updatior in action: every update and every source in one place, Update all, and the APK Builder"></a>
+</p>
 
-## Download
+<p align="center">
+  <a href="https://github.com/vrayen76/updatior-releases/raw/main/assets/updatior-promo.mp4"><b>Download the 29-second video with sound</b></a> (MP4, 9 MB)
+</p>
 
-1. Open the [latest release](https://github.com/vrayen76/updatior-releases/releases/latest).
+## Why Updatior
+
+- **Every store in one list.** It checks the apps already on your phone against GitHub, GitLab,
+  F-Droid, IzzyOnDroid, Aptoide, APKPure, APKMirror and Google Play.
+- **Update all.** It picks the right APK for your phone, downloads several at once and installs
+  them. Root and Shizuku install silently; otherwise Android asks you to confirm each app.
+- **Paste a link, track an app.** Repositories, store pages, package names and root modules all work.
+- **Safe installs.** Each file is checked before installing: the right app, not older, signed with
+  the same key.
+- **No APK? Build it.** The APK Builder (Beta) turns an app's source code into an APK.
+- **No ads, no analytics.** Your app list stays on your phone.
+
+## Install it
+
+1. Open the [latest release](https://github.com/vrayen76/updatior-releases/releases/latest) on your phone.
 2. Download `Updatior-<version>.apk` from *Assets*.
-3. Open it on your phone and allow your browser or file manager to install apps if Android asks.
+3. Open the file, and allow your browser or file manager to install apps if Android asks.
 
 **Requirements:** Android 8.0 (API 26) or newer, on a 64-bit phone (`arm64-v8a`) or an `x86_64`
 emulator. Phones with 16 KB memory pages are supported. 32-bit-only phones are not.
+
+### First things to try
+
+1. Open **Updates** and tap *Check now* to see what's out of date on your phone.
+2. Tap *Update all*, or *Update* on a single app.
+3. On **Home**, tap *Add app* and paste a link to any app's GitHub, GitLab or store page.
+4. Choose your colours and app icon in *Settings → Appearance*.
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/showcase.png" alt="Updatior screenshots: Home, Updates, the long-press menu, Builder, Settings, Appearance and the light theme">
+</p>
+
+## Good to know
+
+- **Google Play**: Updatior reads the version on the Play listing and downloads the matching copy
+  from APKPure or Aptoide, because Play itself needs a Google account sign-in. This source is
+  marked Alpha.
+- **APKMirror**: *Open* takes you to the release page in your browser, where you download the file.
+- **APK Builder**: builds run on GitHub, GitLab or Forgejo with your own account, or on your phone
+  through Termux for Java and Kotlin apps. It's a Beta, and not every project type has been tried yet.
 
 ## Updating Updatior
 
@@ -40,7 +80,7 @@ your tracked apps and settings. You don't need to come back here:
 - *Settings → Check for app updates* lists every release's notes and installs the newest
   one with your install method (Android installer, root, Shizuku or another installer).
 
-## What it does
+## Everything it does
 
 - **Tracks apps and modules from many sources**: GitHub, GitLab, Codeberg and other Gitea or
   Forgejo servers, F-Droid, IzzyOnDroid, Google Play, APKPure, APKMirror, Aptoide, Uptodown, Galaxy Store,
@@ -117,3 +157,12 @@ See [CHANGELOG.md](CHANGELOG.md) or each [release](https://github.com/vrayen76/u
 
 Found a bug or have an idea? [Open an issue](https://github.com/vrayen76/updatior-releases/issues)
 with your phone model, Android version and Updatior version (*Settings → About*).
+
+## About this repository
+
+This is the public home of Updatior: the signed APKs, their release notes and
+[issues](https://github.com/vrayen76/updatior-releases/issues). Updatior checks it for its own updates. The source code is developed
+in a separate, private repository.
+
+**Making a video or writing about Updatior?** Everything you need is on this page, and questions
+are welcome in the [issues](https://github.com/vrayen76/updatior-releases/issues).
