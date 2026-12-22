@@ -70,11 +70,12 @@ your tracked apps and settings. You don't need to come back here:
   (cargo-apk), .NET MAUI and Kivy, or the project's own CI workflow when it uploads an APK.
   Paste a link from GitHub, GitLab, Codeberg or another Forgejo / Gitea server (or pick one of
   your own repositories), and Updatior builds it on that host's CI with your account, or on
-  your phone through Termux (Java and Kotlin apps), then offers to install it. Other
+  your phone through Termux (Java and Kotlin apps), then offers to install it. The log shows up while the build
+  runs. Other
   developers' projects are forked to your account first. A **Build Assistant**, with your own AI
   provider and key (Anthropic, OpenAI or any OpenAI-compatible server), explains failed builds
-  and can try a fix on a separate branch. Builds on GitHub, GitLab and a Forgejo server
-  have been tried with real accounts; Codeberg and Termux builds haven't been yet.
+  and can try a fix on a separate branch. GitHub, GitLab and a Forgejo server have been
+  tried with real accounts, and Termux builds with a real app; Codeberg hasn't been yet.
 - **Package installer** (*Settings → Extra features*): install APK, XAPK, APKM, APKS and
   split-APK files from a file or a link, with the parts that fit your phone picked for you and
   OBB data put in place.
