@@ -3,23 +3,121 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [1.8.5] - 2026-12-22
+
+### Added
+- Settings: every group has a title now (*Apps and updates*, *Look and performance*,
+  *APK Builder*, *Backup and tools*, *About*).
+
+### Fixed
+- **Builds on this phone (Termux) that looked frozen**: Gradle prints nothing while it downloads
+  an app's libraries, which can take many minutes. The log now says that the build is still
+  working, for how long and how much has arrived.
+- Builds on this phone keep going with the screen off.
+- If Gradle really stops working (no output, no downloads and no work for ten minutes), it's
+  started again. If Android closes Termux, the build ends after a few minutes with the reason,
+  instead of seeming to run for an hour.
+- *Stop* on a build on this phone left Gradle running in Termux. It ends at once now.
+- The build log is no longer filled with thousands of dots.
+
+## [1.8.4] - 2026-12-22
+
+### Added
+- **Logs while a build runs on GitHub**: a project's page and its log page show each step of the
+  run as it happens, and with Updatior's own build file the build's output too, a few seconds
+  behind. (GitHub itself only gives out a job's log once the job has ended. With a project's own
+  workflow you see its steps while it runs, and the full log at the end.)
+- The log page follows a running build by itself, stays where you are when you scroll up, and has
+  a *Go to end* button.
+
+### Fixed
+- **Builds on this phone (Termux) failed** with *./gradlew: cannot execute: required file not
+  found*. Gradle and the Android SDK tools now start in Termux, and the SDK licences, which
+  failed silently for the same reason, are accepted. Projects without a Gradle wrapper and
+  projects with AIDL files build there too.
+- **Text cut off or cards the wrong size** after Updatior had been in the background: the build
+  log couldn't be scrolled and ran out of its card, and messages at the bottom ended in the
+  middle of a sentence. This could happen on any page.
+- Home: *Checking…* sat in a button stretched across the row.
+- Stopping a build just after starting it left it running on GitHub. It's now stopped there too,
+  and a new build of a project replaces one that is still running.
+- A build is tried again when a download fails because a server is busy or the connection
+  dropped, instead of failing at once.
+
+## [1.8.3] - 2026-12-21
+
+Fixes across the new **APK Builder** (build an app from its source code), its **Build
+Assistant** and the **package installer**, and faster, more exact APKMirror checks. What those
+three do is described under 1.8.2 in the
+[changelog](https://github.com/vrayen76/updatior-releases/blob/main/CHANGELOG.md).
+
+### Changed
+- **APKMirror's API is built in**: every app is checked in one quick request, with exact version
+  codes, signatures, CPU and Android version, and nothing to set up. *Settings → Sources* shows
+  whether it's connected. You can still add a key of your own to use instead, and APKMirror's
+  public pages are read whenever the API doesn't answer.
+- **Projects with Git submodules** build: they're fetched with the source, on CI and in Termux,
+  including ones listed with an SSH address.
+- **One AI key per provider**: each provider keeps its own key, so switching doesn't ask for it
+  again and a key is never sent to another provider. A key you already saved stays with the
+  provider it was for. A server that needs no key works without one.
+- A project's page shows how it's built, and what it's a fork of, in full.
+
+### Fixed
+- Switches and choices on a project's page (*Build with*, *Release build*, the proposed changes)
+  and *Include pre-releases* on an app's page could go on showing the last one you opened after
+  you had tapped them once.
+- Taps in a project's page could be missed while a build was running.
+- A lost connection no longer fails a CI build that is still running or already done: Updatior
+  asks again for the run, its log and its APK.
+- When a project's own workflow failed but had uploaded reports, the build said the files hold
+  no APK instead of saying that it failed.
+- Builds in Termux: the last lines of the log, usually the error itself, could be missing;
+  accented letters could repeat or lose parts of it; failed and stopped builds left their source
+  behind, taking up space; and a build whose Termux was closed by Android never ended.
+- A project's workflow that lists its triggers without indentation (`on:` with `- push` under
+  it) can be used.
+- Build Assistant: answers from models that think out loud first can be read, an answer cut off
+  at the model's limit says so, a log ending in one very long line is still sent, and asking
+  twice can't mix up two answers.
+- Tapping a repository twice added it twice, linking an account again could remove it if its new
+  token couldn't be stored, and a build interrupted before it started could show the result of
+  the build before it.
+- Package installer: opening another file during an install broke that install, and Hebrew,
+  Indonesian and Yiddish language parts were left out on some phones.
+- *Updates* says when APKMirror's API didn't work, also with the built-in access.
+- Text that ran off the screen or out of its card: long workflow names, long build steps, the
+  account list in *My repositories*, and rows of buttons with large text. Short buttons (*Add*,
+  *Link*) keep their label, and very long server messages no longer cover the screen.
+
 ## [1.8.2] - 2026-12-21
 
 ### Added
-- **APK Builder (Beta)**, a new tab between *Updates* and *Settings*: turn an Android app's
-  source code into an APK you can install.
+- **APK Builder (Beta)**, a new tab between *Updates* and *Settings*: turn an app's source
+  code into an APK you can install, whatever it's built with.
   - **Add a project** by pasting a link from GitHub, GitLab (also self-hosted), Codeberg or any
     Forgejo / Gitea server, or pick one of your own repositories (forks included) under *My
     repositories*. Public projects from other developers work too, even ones with no
-    releases. Updatior reads the project first and turns away anything that isn't an Android
-    app (it finds the app module, the Java version it needs and whether it has native code).
+    releases. Updatior reads the project first to find out how it's built, and only turns
+    away repositories that can't make an APK at all (a server, a library, a website).
+  - **Any kind of app**: Java and Kotlin (Gradle, with or without a Gradle wrapper, Rust code
+    included), **Flutter**, **React Native** and **Expo**, **Capacitor** (Ionic), **Cordova**,
+    **Rust** (cargo-apk, like Updatior itself), **.NET** for Android and **.NET MAUI**, and
+    **Kivy** (Buildozer). Each gets a build file made for it, which installs the tools it
+    needs (Flutter SDK, Node and the project's package manager, Rust and the NDK, .NET…).
+    Anything else builds with **the project's own CI workflow** when it has one that uploads
+    an APK: Updatior runs that workflow on its build branch and picks the APK out of whatever
+    it uploads. A project that has both can use either (*Build with* on its page).
   - **Build on the host's CI** (GitHub Actions, GitLab CI/CD, Codeberg / Forgejo Actions):
     Updatior commits its build file to a separate `updatior/build` branch, runs it with your
     account, follows the steps live, shows the log and downloads the finished APK. A project
     you can't push to is forked to your account first (one tap), and a fork can be synced
     with its original.
   - **Build on this phone** through [Termux](https://termux.dev) (Java, Gradle and the
-    Android SDK for ARM64), set up from *Settings → APK Builder*. Choose the method per
+    Android SDK for ARM64, so Java and Kotlin apps without native code), set up from
+    *Settings → APK Builder*. Termux's package lists are refreshed and its packages upgraded
+    before anything is installed, and if Termux still can't install something the build says
+    what to run in Termux. Choose the method per
     project; when the chosen one can't be used, *Build* uses the other and says so.
   - **After a build** the APK (or the artifact ZIP, which is unpacked and searched for APKs,
     including split APKs) opens in the package installer with an *Install* button, or installs
@@ -32,7 +130,10 @@ All notable changes to Updatior are listed here. Versions follow
     OpenAI-compatible server; models are listed from the provider). When a build fails it
     reads the log (and, if you allow it, the build files), explains what went wrong and
     suggests changes. Changes you approve are committed to a new `updatior/fix-…` branch and
-    built again; your own branches are never changed.
+    built again; your own branches are never changed. When the provider's plan only takes
+    small requests (Groq's free tier, for example), the request is cut down to fit and sent
+    again, and models that can't read a log (speech, safety classifiers, embeddings) are left
+    out of the model list.
   - **Accounts** (*Settings → Accounts*): link GitHub, GitLab, Codeberg or another server with
     an access token; the page says which permissions the token needs and opens the page that
     makes one. Tokens are kept in the phone's secure storage (Android Keystore), never in the
@@ -57,6 +158,11 @@ All notable changes to Updatior are listed here. Versions follow
   redirects to another address), listing, reading a project, committing the build file,
   starting the run, following it and stopping it all work; the test server had no runner, so
   the build itself could not run there.
+- The build files for the other kinds of app were checked with actionlint and ShellCheck, and
+  detection was tried on real projects (Updatior, Mattermost, Bluesky, Ionic's conference app,
+  .NET MAUI samples, Termux, MaterialFiles, rust-mobile's examples). Builds run for real here:
+  Rust with cargo-apk (debug and release) and a Capacitor app. Flutter, React Native, Cordova,
+  .NET and Kivy builds have not run on a CI yet.
 - Not tried yet: **Codeberg** accounts, Termux builds, the Build Assistant with
   a real AI provider (only with a stand-in server), and installing a built APK on a phone.
   That's why the APK Builder is marked Beta: please report anything that doesn't work.
