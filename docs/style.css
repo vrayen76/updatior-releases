@@ -73,7 +73,7 @@ h1{font:400 clamp(2.5rem,min(8.8vw,11.5svh),6.6rem)/1.16 Sticker,Rnd,sans-serif;
 .reveal.on{visibility:visible}
 .logo3d{position:relative;width:min(56svh,84vw,600px);aspect-ratio:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 .logo3d>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.logo3d video{opacity:0;mix-blend-mode:screen}.logo3d.film video{opacity:1}.logo3d.film img{opacity:0}
+.logo3d video{opacity:0}.logo3d.film{mix-blend-mode:screen}.logo3d.film video{opacity:1}.logo3d.film img{opacity:0}
 .reveal.on .logo3d>img{animation:land .9s var(--spring) both}@keyframes land{0%{transform:scale(2.6) rotate(-50deg);opacity:0}30%{opacity:1}}
 .reveal h2{font-size:clamp(2.3rem,7.4vw,6.4rem);margin-top:-.1em}.reveal p{margin-top:.7em;font-size:1.15em;color:var(--mist);max-width:30ch}
 .reveal.on h2{animation:rise .8s .35s var(--spring) both}.reveal.on p{animation:rise .8s .5s var(--out) both}@keyframes rise{from{transform:translateY(70px) rotate(3deg);opacity:0}}
@@ -154,6 +154,7 @@ h1{font:400 clamp(2.5rem,min(8.8vw,11.5svh),6.6rem)/1.16 Sticker,Rnd,sans-serif;
 footer{padding:60px var(--pad) max(50px,env(safe-area-inset-bottom));text-align:center;display:grid;gap:16px;background:#000}
 footer p+p a{margin:0 .7em;display:inline-block;padding:6px 0}.tiny{color:#b9a3b3;font-size:.86em}
 @media (max-width:1000px){#nav{display:none;position:absolute;inset:calc(100% - 4px) var(--pad) auto;flex-direction:column;border-radius:28px;padding:10px;margin:0;text-align:center}#nav.open{display:flex}#nav a{padding:15px;font-size:1.15rem}.menu{display:block}}
+@media (max-width:1100px) and (min-width:761px){.step>div{max-width:43vw}.step h2{font-size:6vw}}
 @media (max-width:760px){
  .top{gap:8px}.wide{display:none}.brand span{display:none}.brand{padding:0 7px}
  .two,.careful dl,.three{grid-template-columns:minmax(0,1fr)}
