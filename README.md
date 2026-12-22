@@ -21,11 +21,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vrayen76/updatior-releases/raw/main/assets/updatior-promo.mp4"><img src="assets/promo-preview.webp" width="320" alt="Updatior in action: every update and every source in one place, Update all, and the APK Builder"></a>
+  <a href="https://vrayen76.github.io/updatior-releases/updatior-promo.mp4"><img src="assets/promo-preview.webp" width="320" alt="Updatior in action: every update and every source in one place, Update all, and the APK Builder"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/vrayen76/updatior-releases/raw/main/assets/updatior-promo.mp4"><b>Download the 29-second video with sound</b></a> (MP4, 9 MB)
+  <a href="https://vrayen76.github.io/updatior-releases/updatior-promo.mp4"><b>Watch the 29-second video with sound</b></a> or <a href="https://vrayen76.github.io/updatior-releases/"><b>visit the website</b></a>
 </p>
 
 ## Why Updatior
