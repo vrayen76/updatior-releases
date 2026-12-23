@@ -2,7 +2,7 @@
   <img src="assets/logo.png" width="128" alt="Updatior logo">
 </p>
 
-<h1 align="center">Updatior</h1>
+<h1 align="center">Updatior </h1>
 
 <p align="center">
   <b>Stop updating your Android apps one by one.</b><br>
