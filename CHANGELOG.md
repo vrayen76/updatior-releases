@@ -3,6 +3,259 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [2.0.0] - 2026-12-23
+
+### Added
+- **Dynamic island** (*Settings → Look and performance → Dynamic island*). Updatior is now an app of
+  the dynamic island in [Essentials](https://github.com/sameerasw/essentials). Allow it once in
+  Essentials, under *Island apps*.
+  - Checks show how far they are and what they have found so far. Waiting updates are listed with
+    both versions and an *Update* button each, *Update all*, *Check again* and *Later*.
+  - Updates being installed, APK builds, media downloads and file downloads show their progress as a
+    ring and a percentage, with *Pause*, *Cancel* or *Resume*. Results can be installed, opened or
+    tried again from the island.
+  - Copy a link in any app and the island offers to download it: posts and videos from the sites of
+    Media Downloader (also only the sound), files, and apps and repositories to add to Updatior.
+    Android 10 and later need Shizuku or root for that; without them, the *Link* card in the
+    island's overview does it with one tap.
+  - Four cards in the overview: updates, copied link, downloads and APK Builder.
+  - Every part can be turned on and off, along with what pops up, how long results and offers
+    stay, colours, version numbers and list length. The main switches are in Essentials too.
+- **How far an APK build is**, on its page, in its notification and in the island: from the steps
+  that are done, or, once a project was built before, from the time it took then.
+
+### Fixed
+- *Resume* and *Cancel* in the download notification are only about the files it paused or shows,
+  not about ones you had paused in Updatior earlier.
+
+## [1.9.5] - 2026-12-23
+
+### Added
+- **Sound effects** (*Settings → Look and performance → Sounds*, off at first). Updatior plays a
+  short tune when it opens, and taps, buttons, switches, tabs, sliders, pages and what happens
+  (a check, updates found, an app updated, a problem) each have a sound of their own.
+  - 30 sounds in four styles: Bubbles, Marimba, Crystal and Arcade. Quick taps climb a scale, each
+    tab has its own note, and a slider's ticks rise with it.
+  - Their own volume, and a list to hear each one or all of them in a row.
+  - They follow the media volume, let music play on, and stay quiet when the phone is on silent or
+    vibrate, unless *Also on silent* is on.
+
+## [1.9.1] - 2026-12-23
+
+### Added
+- **Many more Google Play updates.** Play is asked about every app on your phone at once, including
+  system apps without a screen (such as Xiaomi's App Vault), and in your own country's store when
+  an app isn't in the one Play picks. For apps whose version Play hides (Facebook, Instagram and
+  others), a build that another store has, signed with your app's key, tells it.
+- *Cancel* on the "Checking for updates" notification, which also shows how far the check is.
+
+### Changed
+- When only Google Play has a new version, *Update* opens the app's page there. *Update all*
+  says so for that app and goes on with the others.
+- A widget's *Check for Updates* checks what that widget shows: *Home Screen Apps* your apps from
+  Home, *Installed Apps* the apps on your phone. *Check* on *Quick Actions* still does both.
+
+### Fixed
+- The back gesture closed the app on some pages (after a text field had been used) instead of
+  going to the page before.
+- "The download is older than the installed version": another store's old copy with a
+  higher-looking name (Claude "1021.0-wv") was taken for the new version. Copies are now compared
+  by build number and signing key before anything is downloaded.
+- TikTok: the browser window stayed open on TikTok's new page for phones, and nothing was
+  downloaded. The post is now found however the page is made.
+
+## [1.9.0] - 2026-12-23
+
+A review of the whole app: every page, the updates, downloads, builds, widgets and what runs in the
+background.
+
+### Added
+- Android's own text size and *Remove animations* are followed, on top of Updatior's settings.
+- Labels, roles and actions for screen readers on every button, switch, slider, tab and field.
+  (Slint's Android backend doesn't pass them to TalkBack yet.)
+- Android's backup keeps only your list of apps and your settings. Tokens, keys, downloads and
+  temporary files stay out of it.
+
+### Changed
+- On small phones, or with large text, titles, buttons and sliders fit their cards, and long file
+  names take two lines. Small buttons are easier to hit.
+- An app that was never checked says so, instead of "Up to date", and so does the *Updates* page.
+- *Free up space* only suggests installers in *Download* whose app is installed. Those in other folders
+  and those saved with *APK export* are listed, but not selected.
+- Sizes are counted the same way on every page, as Android counts them.
+- "Checked 5 min ago" and the like stay right while a page is open.
+- Nothing runs on a timer while Updatior isn't on the screen.
+- Downloads and checks run at normal priority, below the screen's, so scrolling stays smooth meanwhile.
+- Lists, settings, downloads, builds and history are saved safely: a phone that dies in the middle
+  of saving no longer loses them, and a damaged file is replaced by its last good copy.
+- Reading packages uses `zip` 9, which fixes a known weakness in the version used before.
+
+### Fixed
+- Crashes on versions and dates written in another script, on links with broken `%` codes, on some
+  answers from an AI provider, and when a background download ended the moment it began.
+- An installed app or file made on purpose could freeze the app, or fill the memory or storage:
+  archives, icons, manifests and videos are now read within limits, and free space is checked first.
+- A download whose server ignored *resume* could be put together wrongly, and a full disk was tried
+  again and again.
+- With several installs at once, a result could be shown for the wrong app.
+- Without a connection, *Last checked* said "just now" though nothing had been checked, and a Wi-Fi
+  with a log-in page replaced an app's last known version with an error.
+- With the *Android installer* method, Android could ask which app to open an update with, and
+  offered Updatior itself. Its installer now opens directly.
+- An update that was cancelled and tried again left another copy in *Download* each time.
+- F-Droid apps showed what was new in the version before, or nothing after a check. Notes written
+  in HTML ran together in one line.
+- A check that couldn't reach any store ended with "Everything is up to date".
+- When APKMirror's API didn't answer, a failed request made Updatior forget the app's page there, and
+  apps without a known page were never looked up again.
+- Tapping the notification of a finished download that Updatior can't open copied the whole file
+  into its cache and refused it. It now opens Download Manager.
+- *Free up space* still said "Nothing to clean up" after it was given access to the files.
+- The "Downloaded" notification of the last file could be lost when Android closed Updatior at that moment.
+- An update that keeps the version name and only raises the build number was never recorded as done
+  in Update history.
+- A check, scan, build, export or cleanup that failed unexpectedly could stay "running" for ever.
+- Choosing the file for your processor: names such as `firewall.apk` or `wallet.apk` were mistaken
+  for a file for all processors, and `aarch64`, `x64` and `arm32` weren't understood.
+- After Android closed and reopened the screen, running builds were followed twice, and some results
+  no longer showed.
+- A link or file shared with Updatior opened its page behind another open page.
+- Builds and Media Downloader used the same notification, so one replaced the other.
+- When a module couldn't be installed, the root manager's own reason is shown.
+- *Free up space* leaves unfinished files of Download Manager alone, and looks again whether an app
+  is really gone before it deletes what's left of it.
+
+### Security
+- Only `http`, `https` and Play Store links from stores, notes and pages are opened.
+- Install results come only from Android itself: on Android 8 to 12 another app could send a false one.
+- Root modules, tokens and AI keys are only sent or loaded over secure connections. Servers in your own
+  network still work without.
+- A package can only place game data in its own folder, and must be the app it says it is.
+- APK security notices when a newer signature was removed from a file.
+- Cookies of one site are never sent to another, or over an insecure connection.
+
+## [1.8.9] - 2026-12-23
+
+### Added
+- **Update history** (*Settings → Update history*): every app update on the phone with the app's
+  name, both versions, the date and time and how it ended, by Updatior or by another store. Failed
+  ones say why.
+- **APK export** (*Settings → Extra features*, or long-press an installed app): saves installed apps
+  to Downloads or a folder of your choice, or shares them. Apps made of several APKs are saved with
+  all of them, as one `.apks` file that Updatior, SAI and App Manager can install.
+- **Update scheduler** (*Settings → Update scheduler*): checks every few hours, or at a time of day on the
+  days you pick, for all installed apps or only the ones you choose, also on Wi-Fi or while
+  charging only. The notification says how many updates there are, with *View* and *Update all*.
+  With root or Shizuku it can install them by itself.
+- **APK security** (*Settings → Extra features*, before installing, or long-press an installed app): checks
+  v1, v2, v3 and v3.1 signatures, shows who signed the file, compares it with the installed app and
+  with last time, calculates SHA-256, SHA-1 and MD5, compares a checksum you paste, and warns about
+  test keys, debuggable apps, unusual permissions and files that don't fit the phone.
+- Downloads are compared with the checksum their source publishes, when it publishes one. One that
+  differs isn't installed.
+- **Free up space** (*Settings → Extra features*): finds old installers, exact duplicates,
+  unfinished downloads, empty folders, leftovers of removed apps and Updatior's own temporary files, shows
+  how much each frees and deletes what you select, after asking.
+- **AI Assistant** outside the Builder, all optional and with your own provider and key: *Summarize*
+  for changelogs of any length, *Explain* for failed updates, installs and downloads and for APK
+  checks, with follow-up questions, and your own question in *Settings → Troubleshooting*.
+- **Troubleshooting** (*Settings → Troubleshooting*): what Updatior needs on this phone and what
+  is in the way, with buttons to fix it.
+- **Notifications that act**: *Pause*, *Resume* and *Cancel* while updates download, *Cancel* for
+  Download Manager, media and APK builds, and *Update* or *Update all* that start without opening
+  Updatior. A failed update gives a notification with *Try again*.
+- *Pause* and *Cancel all* on the *Updates* page while apps update.
+- A Credits section at the end of Settings. And a few things nobody will tell you about.
+
+### Changed
+- On Android 12 and later, an app that Updatior installed can be updated without Android asking
+  again, when Android allows it.
+
+## [1.8.8] - 2026-12-22
+
+### Added
+- **Home screen widgets**, drawn by Android itself in Updatior's colours. Every one can be
+  resized and shows what its size has room for.
+  - **Installed Apps**: how many updates there are for the apps on your phone, the list of them,
+    *Check for Updates* and *Update All*.
+  - **Home Screen Apps**: the apps you added to Home, with *Update All* only while there is
+    something to update, and "No updates available." otherwise.
+  - **Update Counter**: just the number, down to a single icon's size.
+  - **Quick Actions**: one to six buttons of your choice: check, update all, add an app, Media
+    Downloader, Download Manager and the package installer.
+  - Tap an app in a list to open it in Updatior, or the arrow beside it to update only that one.
+- **Customize Your Widgets** (*Settings → Look and performance*): colours (Updatior's, your
+  wallpaper's on Android 12 and later, 9 presets or a hue of your own), theme, clear or solid
+  background, corners, text size, layout, what is listed and which buttons there are, with a
+  preview in several sizes. New widgets get that look by themselves.
+- Every widget keeps its own look. *Customize* on the widget, the button your home screen shows on
+  a long-press (Android 12 and later) and the list in Customize Your Widgets open the same page
+  for that one widget.
+- Check in the background for widgets: every 6, 12 or 24 hours, every 3 days or never, also on
+  Wi-Fi only. It runs only while there is a widget, and not while the battery is low.
+
+### Changed
+- With root or Shizuku, *Update All* on a widget works without opening Updatior. With Android's
+  own installer it opens Updatior, because Android asks about every app.
+- An update that needs a confirmation while Updatior isn't on the screen gives a notification that
+  opens Android's installer.
+
+## [1.8.7] - 2026-12-22
+
+### Added
+- **Download Manager** (*Settings → Extra features*): download any file by its link.
+  - Paste one link or many, or share a link from another app and pick *Add to Download Manager*.
+    Each file's name and size are shown first; folders and releases let you pick files.
+  - Reads files shared with everyone on MediaFire, Google Drive (folders too), Dropbox, MEGA,
+    OneDrive, SharePoint, Box, pCloud, Pixeldrain and Yandex Disk; releases, files and source
+    code on GitHub, GitLab, Codeberg, other Forgejo and GitLab servers and Bitbucket;
+    SourceForge, Hugging Face, Zenodo, the Internet Archive; pages that list files; and links
+    straight to a file.
+  - 1 to 32 connections per file, for all files or for one. A connection that finishes its part
+    takes half of the largest part left. A server that allows fewer is served with fewer.
+  - Pause and resume, and going on exactly where it stopped after a lost connection, a closed app
+    or a restarted phone. Changed files are noticed instead of mixed, and links that run out are
+    asked for again.
+  - Automatic tries (3, 10, 30 or no limit), up to 5 files at a time, and a queue whose order you
+    can change.
+  - Speed, time left, connections and a bar that shows each piece, also in a notification with
+    *Pause* and *Resume*. A service of its own keeps downloads going with the app closed and the
+    screen off, and starts them again after Android ended it.
+  - Speed limit, Wi-Fi only, folders by type, and SHA-256 checksums compared when the site gives
+    one. Open, share, install, download again or delete each file.
+  - *Intercept browser downloads* (off at first): browsers that can hand downloads to another app,
+    such as Firefox, then offer Updatior, which shows the file and asks.
+  - Files that need an account, a password, a wait or an "I'm not a robot" check can't be
+    downloaded; the page says so for each site.
+
+### Fixed
+- Media Downloader: after Android closed Updatior's screen while downloads went on, the page
+  opened later didn't show them any more.
+
+## [1.8.6] - 2026-12-22
+
+### Added
+- **Media Downloader** (*Settings → Extra features*): save videos, photos, carousels, galleries,
+  GIFs and sound from a link. Paste it, or share it from another app and pick *Download with
+  Updatior*.
+  - Works on your phone alone: no server in between, no account, no extra app.
+  - Shows the qualities a post really has, with their sizes, up to 1080p, 1440p, 4K and above.
+    Separate picture and sound are joined without converting them, and photos are saved as the
+    site has them.
+  - Carousels and galleries: pick which ones to save, all at once.
+  - Several downloads at a time (1 to 4), with speed, size and time left. Cancel, retry, open,
+    share or delete each one. An interrupted download goes on where it stopped, and downloads
+    keep going in the background.
+  - Files go to *Movies*, *Pictures* or *Music*, in a folder named Updatior.
+  - Sites that check their visitors' browsers (Reddit, and now and then TikTok) open in Updatior
+    for a moment, and close by themselves once the post is there.
+  - Private posts, stories, copy-protected videos, live streams, whole profiles and playlists,
+    and Facebook photos can't be saved. The page says so, and each failure says why.
+
+### Fixed
+- When Updatior was first opened by a file from another app, it could be missing from the
+  recent apps list, and the next file opened with it was ignored.
+
 ## [1.8.5] - 2026-12-22
 
 ### Added
