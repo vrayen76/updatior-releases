@@ -10,6 +10,7 @@ All notable changes to Updatior are listed here. Versions follow
 - Home-screen widget Update and Update All buttons, including individual app rows, now start update work in the background without navigating into Updatior.
 - Installed Apps now lists only apps discovered on the phone. Repositories and apps added manually remain in the Tracked Apps widget.
 - Essentials Island and Quick Actions retain the combined update list, so manually tracked updates remain included in global update actions.
+- Happy New Year 🎊 2027 🎊
 
 ## [2.0.0] - 2026-12-23
 
