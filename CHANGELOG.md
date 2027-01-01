@@ -3,6 +3,14 @@
 All notable changes to Updatior are listed here. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [2.1.0] - 2027-01-01
+
+### Fixed
+- Essentials Island update buttons now start work through Updatior's background service instead of opening the Updatior screen. Android can still show its own installer confirmation when the selected install method requires it.
+- Home-screen widget Update and Update All buttons, including individual app rows, now start update work in the background without navigating into Updatior.
+- Installed Apps now lists only apps discovered on the phone. Repositories and apps added manually remain in the Tracked Apps widget.
+- Essentials Island and Quick Actions retain the combined update list, so manually tracked updates remain included in global update actions.
+
 ## [2.0.0] - 2026-12-23
 
 ### Added
